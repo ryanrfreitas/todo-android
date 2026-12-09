@@ -65,7 +65,7 @@ class Store(ctx: Context) {
         if (notifySync) sync?.kick()
     }
 
-    fun setVault(code: String) {
+    fun pair(code: String) {
         prefs.edit().putString("vault", code).remove("sync_known").remove("sync_items").remove("sync_stats").apply()
         vault = code
         sync?.kick()

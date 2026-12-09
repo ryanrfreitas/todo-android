@@ -178,13 +178,13 @@ fun PairScreen(store: Store) {
                     textStyle = ts(15),
                     cursorBrush = SolidColor(Brand.accent),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                    keyboardActions = KeyboardActions(onDone = { if (ok) store.setVault(code.trim()) }),
+                    keyboardActions = KeyboardActions(onDone = { if (ok) store.pair(code.trim()) }),
                 )
             }
             Box(
                 Modifier.height(28.dp).clip(RoundedCornerShape(14.dp))
                     .background(if (ok) Brand.button else Brand.border)
-                    .clickable(enabled = ok) { store.setVault(code.trim()) }
+                    .clickable(enabled = ok) { store.pair(code.trim()) }
                     .padding(horizontal = 14.dp),
                 contentAlignment = Alignment.Center,
             ) { Text("Conectar", style = ts(13, FontWeight.Medium, if (ok) Brand.ink else Brand.gray)) }
